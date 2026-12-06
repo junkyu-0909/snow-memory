@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#381b21">
+  <title>A Little Christmas Wish · 2008</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/p5.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-scene="snow">
+  <main id="experience">
+    <div id="welcome" class="welcome"><div><p class="tiny-label">CHRISTMAS 2008 · MY THIRD BIRTHDAY</p><h2>A Little Christmas Wish</h2><p>A snowy night. A little birthday.<br>A world waiting to remember.</p><button id="enter-memory">Enter the Memory · Sound On ♫</button><button id="enter-quiet" class="quiet-entry">Enter quietly</button></div></div>
+    <div class="sound-tools"><button id="sound-toggle" aria-pressed="false" aria-label="Mute music">♫ Sound on</button><label>Volume<input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.55"></label></div>
+    <aside id="tracking-panel" class="tracking-panel" hidden><video id="tracking-video" autoplay muted playsinline></video><div><button id="tracking-toggle">Enable hand gestures</button><p id="tracking-status" role="status">Mouse controls are always available.</p></div></aside>
+    <section id="hall-scene" class="scene" inert aria-hidden="true" aria-label="Walk through the Christmas living room"><div class="hall-world"><div class="hall-photo"></div><div class="door-portal"><div id="door-view" class="door-view"></div><div id="door-leaf" class="door-leaf"><span class="door-panel"></span><span class="door-handle"></span></div></div><div class="hall-foreground foreground-left"></div><div class="hall-foreground foreground-right"></div></div><div class="hall-copy"><p class="tiny-label">THE WORLD JUST OUTSIDE</p><h2>A little winter adventure</h2><p id="door-instruction">Open your palm. Hold it over the door, then gently push forward.</p><button id="push-door">Push the door open ↗</button><button id="hall-back" class="text-button">Back to the tree</button></div><div id="palm-target" class="palm-target" aria-hidden="true">✋<span>PALM &amp; PUSH</span><meter id="door-meter" min="0" max="1" value="0"></meter></div></section>
+    <section id="winter-scene" class="scene" inert aria-hidden="true" aria-label="A blue hour Christmas carousel"><div class="winter-background"></div><div class="snow-ground-glow"></div><canvas id="carousel-canvas" aria-label="An ornate carousel with moving horses"></canvas><div class="winter-heading"><p class="tiny-label">A SMALL WORLD, STILL TURNING</p><h2>The Christmas Carousel</h2><p id="winter-status" role="status">Turn your shoulders to set the carousel in motion.</p></div><div class="winter-actions"><button id="winter-back">← Back to the tree</button><button id="body-enable">Enable body gestures</button><button id="body-calibrate">Face forward · Calibrate</button><button id="winter-birthday">A Birthday Surprise →</button></div><div class="winter-guide"><p>↶ Turn your shoulders ↷<br>Raise one hand to catch a star.<br>Open both arms for a little parade.</p><div id="winter-stars" aria-label="0 of 3 stars collected">☆ ☆ ☆</div><div class="mouse-carousel"><button id="turn-left" aria-label="Turn carousel left">↶</button><button id="turn-stop">Stop</button><button id="turn-right" aria-label="Turn carousel right">↷</button><button id="catch-star">Catch a star ✦</button><button id="light-parade">Open the lights ✧</button></div></div></section>
+    <section id="ending-scene" class="scene" inert aria-hidden="true" aria-label="A childhood memory reaches back"><div class="ending-sky"></div><div class="ending-copy"><p class="tiny-label">A LITTLE CHRISTMAS WISH · 2008</p><span class="ending-star" aria-hidden="true">✦</span><h2>I reach out, and somewhere<br>in my memories,<br>my childhood reaches back.</h2><p>For the little me. For all the love that stayed.</p><button id="ending-replay">Visit the memory again ↺</button></div></section>
+    <section id="snow-scene" class="scene" aria-label="A snowy Christmas night">
+      <div class="street-photo"></div><div class="street-shade"></div>
+    </section>
+    <section id="room-scene" class="scene" aria-label="Christmas tree and birthday presents" inert aria-hidden="true">
+      <div id="room-world" class="room-world">
+        <img class="room-photo-original" src="assets/room-clear.png" alt="A childhood Christmas room with a decorated tree and presents">
+        <div id="tree-lights" aria-hidden="true"></div>
+        <div id="gifts" aria-label="Choose a present"></div><button id="memory-orb" class="memory-orb" aria-label="Pick up the memory snow globe"><img src="assets/memory-1.jpg" alt="A childhood Christmas memory"><span>✧</span></button>
+      </div>
+      <div class="room-shade"></div>
+      <div id="string-lights" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+          <path d="M -20 25 Q 360 110 735 32 Q 1100 100 1460 20"/>
+          <path d="M -20 76 Q 380 150 740 78 Q 1110 150 1460 72"/>
+          <path d="M 1390 100 Q 1310 450 1400 780"/>
+        </svg>
+      </div>
+      <div class="room-note"><span class="tiny-label">DECEMBER 25, 2008</span><p>A Christmas tree.<br>A birthday wish.<br>A little world<br>of my own.</p><span class="note-star">✧</span>
+        <div class="winter-entry"><button id="winter-entry" type="button">Explore Outside ↗</button><p class="entry-hint">A little winter adventure</p></div><div class="birthday-entry"><button id="arcade-entry" type="button"><span aria-hidden="true">🎁</span> A Birthday Surprise</button><p class="entry-hint">Or jump to the birthday game <span aria-hidden="true">↗</span></p></div>
+      </div>
+    </section>
+    <section id="arcade-scene" class="scene" aria-label="Birthday cake game" inert aria-hidden="true">
+      <div class="arcade-shell">
+        <div class="machine-top"><span class="machine-logo">little wishes</span><span class="machine-badge">CHRISTMAS CLUB · 2008</span><button id="back-tree" type="button">← Back to the tree</button></div>
+        <div class="machine-screen-frame">
+          <div class="retro-titlebar"><span>✦ birthday_wish.exe</span><span aria-hidden="true">— □ ×</span></div>
+          <div class="game-heading"><div><p class="tiny-label">A LITTLE GAME FOR THE LITTLE ME</p><h2>A Bite of Birthday Magic</h2></div><div id="cake-progress" aria-label="0 of 6 cakes eaten"></div></div>
+          <div id="game-screen" class="game-screen">
+            <div id="party-bunting" aria-hidden="true"></div><div class="party-stickers" aria-hidden="true"><span>★ BIRTHDAY CLUB</span><span>✦ MAKE A WISH</span><span>✿ 2008</span></div><div class="game-wall-stars" aria-hidden="true">✧ <span>✦</span> ✧</div>
+            <div id="cake-lane" class="cake-lane" aria-hidden="true"><span>HERE COMES THE CAKE →</span></div>
+            <div id="food-layer" aria-hidden="true"></div>
+            <div class="child-character"><canvas id="child-canvas" width="724" height="1086" role="img" aria-label="My childhood self wearing a pink birthday hat"></canvas></div>
+            <div id="bite-effects" aria-hidden="true"></div>
+            <div id="mouth-state" class="mouth-state">Close, then open ✦</div>
+            <div class="camera-peek" id="camera-peek" hidden><video id="face-video" autoplay playsinline muted aria-label="Mirrored camera preview"></video><span>HELLO, YOU ♡</span></div>
+            <div id="game-splash" class="game-splash">
+              <span class="splash-star" aria-hidden="true">✧</span><h3>Six little cakes.<br>One birthday wish.</h3><p>Open wide to catch the cake.<br>Close your mouth between bites.<br>Let the toys pass by.</p>
+              <button id="start-camera" type="button">Start &amp; Enable Camera</button><button id="keyboard-mode" type="button" class="text-button">Try keyboard instead</button><p id="camera-message" role="status" aria-live="polite">Six cakes to win. Misses and toys never take points away.</p>
+            </div>
+            <div id="win-panel" class="win-panel" hidden><span aria-hidden="true">✦ ✧ ✦</span><h3>Six Sweet Wishes!</h3><p>Happy third birthday, little me.</p><div><button id="play-again" type="button">Play Again</button><button id="win-back" type="button">Back to the Tree</button></div></div>
+          </div>
+          <div class="game-bottom"><p id="game-status" role="status" aria-live="polite">Open for cake. Close for toys.</p><button id="pause-game" type="button" disabled>Pause</button><label for="mouth-sensitivity">Mouth sensitivity<input id="mouth-sensitivity" type="range" min="0.10" max="0.40" step="0.02" value="0.18"></label></div>
+        </div>
+        <div class="machine-bottom"><span class="machine-sticker">MAKE A<br>SWEET WISH ★</span><div class="speaker-slots" aria-hidden="true"></div><span class="power-light" aria-hidden="true"></span><span class="machine-sticker pink-sticker">03 · BIRTHDAY CLUB</span></div>
+      </div>
+    </section>
+    <div id="stage" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+    <header class="story-copy">
+      <p id="chapter" class="tiny-label">CHRISTMAS 2008 · MY THIRD BIRTHDAY</p>
+      <h1 id="story-title">A Little<br>Christmas Wish<span class="title-star" aria-hidden="true">✦</span></h1>
+      <p id="story-hint">Make a wish. Gently blow.</p>
+    </header>
+    <footer id="story-controls" class="controls">
+      <div class="control-buttons">
+        <button id="mic-button" type="button">Enable microphone</button>
+        <button id="blow-button" type="button">Blow a wish <span aria-hidden="true">↗</span></button>
+        <button id="reset-button" type="button" hidden>Start again</button>
+        <button id="motion-button" type="button" aria-pressed="false">Gentle lights</button>
+      </div>
+      <div id="breath-controls" class="breath-controls">
+        <label for="sensitivity">Breath sensitivity</label><input id="sensitivity" type="range" min="0.6" max="2.2" step="0.1" value="1.2">
+        <meter id="breath-level" min="0" max="1" value="0" aria-label="Breath strength"></meter>
+      </div>
+      <p id="status" role="status" aria-live="polite">Enable your microphone, or click “Blow a wish”.</p>
+    </footer>
+    <p id="loading-note" class="loading-note">Preparing a little Christmas…</p>
+  </main>
+  <dialog id="gift-dialog" aria-labelledby="gift-title" aria-describedby="gift-memory">
+    <button id="close-gift" class="close-gift" type="button" aria-label="Close present">×</button>
+    <div id="unwrap-stage" class="unwrap-stage"><p class="tiny-label">A LITTLE SOMETHING, JUST FOR YOU</p><h2>Unwrap a little memory</h2><div id="large-gift" class="large-gift"><div class="gift-box-art"></div><div class="ribbon-vertical"></div><div class="ribbon-horizontal"></div><div class="ribbon-bow"><i></i><i></i></div><button id="ribbon-grip" aria-label="Grab the ribbon and pull right">✦<span>PINCH HERE</span></button></div><p id="unwrap-hint">Release your fingers, then pinch the ribbon and pull right.</p><div class="unwrap-meter"><i id="unwrap-progress"></i></div><button id="unwrap-click">Pull the ribbon →</button></div><div class="gift-paper">
+      <p class="tiny-label">A LITTLE SOMETHING FOR YOU</p>
+      <div class="gift-picture"><img id="gift-image" alt="" hidden></div>
+      <h2 id="gift-title"></h2><p id="gift-memory"></p>
+      <p id="gift-progress" class="tiny-label"></p>
+      <button id="keep-exploring" type="button">Back to the tree</button>
+    </div>
+  </dialog>
+  <dialog id="album-dialog" aria-labelledby="album-title"><button id="album-close" class="close-gift" aria-label="Return snow globe to the tree">×</button><div id="album-globe" class="album-globe"><div class="globe-sparkles" aria-hidden="true">✧ · ✦</div><div class="album-paper"><p class="tiny-label">A POCKET OF CHILDHOOD</p><h2 id="album-title">Little Moments, Growing Up</h2><div class="album-photo"><img id="album-photo" src="assets/memory-1.jpg" alt="A childhood Christmas outing"></div><p id="album-caption"></p><div class="album-nav"><button id="album-prev" aria-label="Previous photograph">←</button><span id="album-page">01 / 04</span><button id="album-next" aria-label="Next photograph">→</button></div><p class="album-hint">Pinch with both hands &amp; spread to look closer.<br>Drag to move · Scroll to zoom · Arrows to turn the page</p></div></div></dialog>
+  <div id="hand-cursor" class="hand-cursor" hidden aria-hidden="true">✦</div>
+  <noscript>This Christmas memory needs JavaScript enabled.</noscript>
+</body>
+</html>
